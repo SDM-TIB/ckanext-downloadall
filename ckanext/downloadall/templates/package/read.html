@@ -1,7 +1,7 @@
 {% ckan_extends %}
 {% block package_resources %}
   {% if pkg.resources %}
-    <div class="btn-group" style="float:right; margin-top: -7px;">
+    <div id="downloadall-btn-group" class="btn-group" style="float:right; margin-top: -7px;">
       {# Pop the pre-generated zip resource so it doesn't appear in the resource list below. #}
       {% set zip_res = h.downloadall__pop_zip_resource(pkg) %}
 
@@ -16,4 +16,18 @@
     </div>
   {% endif %}
   {{ super() }}
+  {% if pkg.resources %}
+    <script>
+      {# Move the button into the heading rendered by package/snippet/resources_list.html.
+         Looked up dynamically, so it works with themes that alter the <h2> content.
+         If the heading is not found, the button simply stays where it was rendered. #}
+      (function () {
+        var btn = document.getElementById('downloadall-btn-group');
+        var heading = document.querySelector('section#dataset-resources.resources h2');
+        if (btn && heading) {
+          heading.appendChild(btn);
+        }
+      })();
+    </script>
+  {% endif %}
 {% endblock %}
