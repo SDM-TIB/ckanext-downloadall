@@ -53,6 +53,10 @@ class DownloadallPlugin(plugins.SingletonPlugin, DefaultTranslation):
         if operation == 'deleted':
             return
 
+        # Soft deleted resource
+        if entity is None:
+            return
+
         log.debug('{} {} \'{}\''
                   .format(operation, type(entity).__name__, entity.name))
         # We should regenerate zip if these happen:
